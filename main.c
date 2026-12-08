@@ -76,7 +76,7 @@ int	*paramstart(int *stack_a, int *stack_b, int i, char **argv)
 	return (countnforce);
 }
 
-int	paramhandler(int *stack_a, int *stack_b, int argc, char **argv)
+void	paramhandler(int *stack_a, int *stack_b, int argc, char **argv)
 {
 	int			i;
 	int			*countnforce;
@@ -101,26 +101,33 @@ int	paramhandler(int *stack_a, int *stack_b, int argc, char **argv)
 		countnforce = paramstart(stack_a, stack_b, i, argv);
 	if (bench)
 		ft_bench_mode(2, disorder, countnforce[0], countnforce[1]);
-	return (countnforce[0]);
+	free(countnforce);
+	return ;
 }
 
-int	main(int argc, char *argv[])
-{
+int	main(int argc, char *argv[]) {
 	int		*stack_a;
 	int		*stack_b;
 	int		i;
 	int		size_a;
-	int		count;
 
 	if (argc < 2 || iafterparam(argc, argv) == -1)
 		return (0);
 	i = iafterparam(argc, argv);
 	size_a = argc - i;
+	stack_a = NULL;
+	stack_b = NULL;
 	stack_a = malloc(sizeof(int) * (size_a));
+	if (!stack_a)
+		return (1);
 	stack_b = malloc(sizeof(int) * (size_a));
+	if (!stack_b)
+		return (1);
 	stack_a = ft_iterative_argv(i, argv, stack_a, size_a);
 	if (!stack_a)
 		return (1);
-	count = paramhandler(stack_a, stack_b, argc, argv);
+	paramhandler(stack_a, stack_b, argc, argv);
+	free(stack_a);
+	free(stack_b);
 	return (0);
 }
